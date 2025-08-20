@@ -1,4 +1,4 @@
-import { ThumbsUp, ArrowUp, Lightbulb, Download, Upload } from "lucide-react";
+import { ThumbsUp, ArrowUp, Lightbulb, Upload } from "lucide-react";
 import { type Interview, type IntervieweeAnalysis } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -130,11 +130,7 @@ export default function IntervieweeResults({ interview }: IntervieweeResultsProp
         )}
 
         {/* Action Buttons */}
-        <div className="mt-8 flex justify-center space-x-4">
-          <Button variant="outline" className="text-gray-700 hover:bg-gray-200">
-            <Download className="mr-2 h-4 w-4" />
-            Download Report
-          </Button>
+        <div className="mt-8 flex justify-center">
           <Button onClick={handleNewAnalysis} className="bg-primary text-white hover:bg-blue-700">
             <Upload className="mr-2 h-4 w-4" />
             Analyze Another Interview

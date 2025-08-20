@@ -1,4 +1,4 @@
-import { CheckCircle, AlertTriangle, HelpCircle, UserCheck, Download, Upload } from "lucide-react";
+import { CheckCircle, AlertTriangle, HelpCircle, UserCheck, Upload } from "lucide-react";
 import { type Interview, type RecruiterAnalysis } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -182,11 +182,7 @@ export default function RecruiterResults({ interview }: RecruiterResultsProps) {
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-8 flex justify-center space-x-4">
-          <Button variant="outline" className="text-gray-700 hover:bg-gray-200">
-            <Download className="mr-2 h-4 w-4" />
-            Export Analysis
-          </Button>
+        <div className="mt-8 flex justify-center">
           <Button onClick={handleNewAnalysis} className="bg-accent text-white hover:bg-emerald-700">
             <Upload className="mr-2 h-4 w-4" />
             Analyze Another Interview

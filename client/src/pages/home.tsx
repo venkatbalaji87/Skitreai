@@ -1,4 +1,5 @@
 import RoleSelection from "@/components/role-selection";
+import { Mic } from "lucide-react";
 
 export default function Home() {
   return (
@@ -33,7 +34,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-brain text-primary text-xl"></i>
+                <Mic className="text-primary text-xl" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">AI-Powered Analysis</h3>
               <p className="text-gray-600">Advanced natural language processing to understand interview context and provide meaningful insights.</p>
@@ -41,42 +42,18 @@ export default function Home() {
             
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
               <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-chart-line text-accent text-xl"></i>
+                <div className="text-accent text-xl">📊</div>
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Performance Tracking</h3>
-              <p className="text-gray-600">Track improvement over time with detailed analytics and progress visualization.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Real-time Processing</h3>
+              <p className="text-gray-600">Upload your interview recording and get instant analysis with detailed feedback in minutes.</p>
             </div>
             
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
               <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-shield-alt text-purple-600 text-xl"></i>
+                <div className="text-purple-600 text-xl">🔒</div>
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Privacy Focused</h3>
-              <p className="text-gray-600">Your interview data is encrypted and processed securely with strict privacy controls.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-clock text-warning text-xl"></i>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Fast Processing</h3>
-              <p className="text-gray-600">Get your analysis results in just 2-5 minutes with our optimized AI pipeline.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-file-download text-red-500 text-xl"></i>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Detailed Reports</h3>
-              <p className="text-gray-600">Export comprehensive PDF reports with actionable insights and recommendations.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                <i className="fas fa-users text-indigo-600 text-xl"></i>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Team Collaboration</h3>
-              <p className="text-gray-600">Share insights with your team and collaborate on hiring decisions effectively.</p>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Secure Processing</h3>
+              <p className="text-gray-600">Your interview data is processed securely and files are automatically cleaned up after analysis.</p>
             </div>
           </div>
         </div>
@@ -85,52 +62,17 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-white border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div className="col-span-2">
-              <div className="flex items-center mb-4">
-                <i className="fas fa-microphone-alt text-primary text-2xl mr-3"></i>
-                <span className="text-2xl font-bold text-gray-900">InterviewAI</span>
-              </div>
-              <p className="text-gray-600 mb-4">
-                Revolutionizing the interview process with AI-powered analysis and feedback 
-                for better hiring outcomes.
-              </p>
-              <div className="flex space-x-4">
-                <a href="#" className="text-gray-400 hover:text-gray-600">
-                  <i className="fab fa-twitter"></i>
-                </a>
-                <a href="#" className="text-gray-400 hover:text-gray-600">
-                  <i className="fab fa-linkedin"></i>
-                </a>
-                <a href="#" className="text-gray-400 hover:text-gray-600">
-                  <i className="fab fa-github"></i>
-                </a>
-              </div>
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-4">
+              <Mic className="text-primary text-2xl mr-3" />
+              <span className="text-2xl font-bold text-gray-900">InterviewAI</span>
             </div>
-            
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-4">Product</h3>
-              <ul className="space-y-2 text-gray-600">
-                <li><a href="#" className="hover:text-gray-900">Features</a></li>
-                <li><a href="#" className="hover:text-gray-900">Pricing</a></li>
-                <li><a href="#" className="hover:text-gray-900">API</a></li>
-                <li><a href="#" className="hover:text-gray-900">Documentation</a></li>
-              </ul>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+              AI-powered interview analysis and feedback to improve your interview process.
+            </p>
+            <div className="border-t border-gray-200 pt-8 text-gray-600">
+              <p>&copy; 2025 InterviewAI. All rights reserved.</p>
             </div>
-            
-            <div>
-              <h3 className="font-semibold text-gray-900 mb-4">Support</h3>
-              <ul className="space-y-2 text-gray-600">
-                <li><a href="#" className="hover:text-gray-900">Help Center</a></li>
-                <li><a href="#" className="hover:text-gray-900">Contact Us</a></li>
-                <li><a href="#" className="hover:text-gray-900">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-gray-900">Terms of Service</a></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="border-t border-gray-200 mt-12 pt-8 text-center text-gray-600">
-            <p>&copy; 2024 InterviewAI. All rights reserved.</p>
           </div>
         </div>
       </footer>
