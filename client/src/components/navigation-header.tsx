@@ -1,28 +1,30 @@
-import { Mic } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
+import { Mic, Home } from "lucide-react";
 
 export default function NavigationHeader() {
-  const [, setLocation] = useLocation();
-
-  const handleLogoClick = () => {
-    setLocation('/');
-  };
-
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <div 
-              className="flex-shrink-0 flex items-center cursor-pointer hover:opacity-80 transition-opacity" 
-              onClick={handleLogoClick}
-            >
-              <Mic className="text-primary text-2xl mr-3" />
-              <span className="text-2xl font-bold text-gray-900">InterviewAI</span>
+    <header className="bg-white border-b border-gray-200">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <div className="p-2 bg-blue-600 rounded-lg">
+              <Mic className="h-5 w-5 text-white" />
             </div>
-          </div>
+            <span className="text-xl font-semibold text-gray-900">InterviewAI</span>
+          </Link>
+          
+          <nav className="flex items-center gap-6">
+            <Link 
+              href="/" 
+              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+              data-testid="link-home"
+            >
+              <Home className="h-4 w-4" />
+              <span>Home</span>
+            </Link>
+          </nav>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }

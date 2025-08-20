@@ -1,81 +1,129 @@
-import RoleSelection from "@/components/role-selection";
-import { Mic } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Mic, Users, Brain, FileAudio } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="container mx-auto px-4 py-8">
       {/* Hero Section */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6">
-              AI-Powered Interview
-              <span className="text-primary block">Analysis & Feedback</span>
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Upload your interview recordings and get instant, actionable feedback for both interviewees and recruiters. 
-              Improve your interview process with cutting-edge AI analysis.
-            </p>
-          </div>
-        </div>
-      </section>
+      <div className="text-center max-w-4xl mx-auto mb-12">
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+          AI-Powered Interview Analysis
+        </h1>
+        <p className="text-xl text-muted-foreground mb-8">
+          Upload your interview recordings and receive personalized feedback powered by advanced AI. 
+          Perfect for interviewees looking to improve and recruiters seeking deeper insights.
+        </p>
+      </div>
 
-      {/* Role Selection */}
-      <RoleSelection />
+      {/* Role Selection Cards */}
+      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+          <Link href="/upload/interviewee">
+            <CardHeader className="text-center pb-4">
+              <div className="mx-auto mb-4 p-3 bg-blue-50 rounded-full w-fit group-hover:bg-blue-100 transition-colors">
+                <Mic className="h-8 w-8 text-blue-600" />
+              </div>
+              <CardTitle className="text-2xl">I'm an Interviewee</CardTitle>
+              <CardDescription className="text-base">
+                Get personalized feedback on your interview performance
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                  Communication skills analysis
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                  Content quality assessment
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                  Actionable improvement recommendations
+                </li>
+              </ul>
+              <Button className="w-full" data-testid="button-interviewee">
+                Start Interview Analysis
+              </Button>
+            </CardContent>
+          </Link>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+          <Link href="/upload/recruiter">
+            <CardHeader className="text-center pb-4">
+              <div className="mx-auto mb-4 p-3 bg-green-50 rounded-full w-fit group-hover:bg-green-100 transition-colors">
+                <Users className="h-8 w-8 text-green-600" />
+              </div>
+              <CardTitle className="text-2xl">I'm a Recruiter</CardTitle>
+              <CardDescription className="text-base">
+                Get comprehensive candidate assessment and insights
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                  Candidate evaluation report
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                  Skills and cultural fit analysis
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-green-600 rounded-full"></span>
+                  Hiring recommendation insights
+                </li>
+              </ul>
+              <Button className="w-full" data-testid="button-recruiter">
+                Analyze Candidate
+              </Button>
+            </CardContent>
+          </Link>
+        </Card>
+      </div>
 
       {/* Features Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Powerful Features for Better Interviews</h2>
-            <p className="text-lg text-gray-600">Everything you need to improve your interview process</p>
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="mx-auto mb-4 p-3 bg-purple-50 rounded-full w-fit">
+              <FileAudio className="h-8 w-8 text-purple-600" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Upload Your Interview</h3>
+            <p className="text-muted-foreground">
+              Support for WebM, M4A, WAV, and MP3 files up to 500MB. 
+              Your recordings are processed securely.
+            </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Mic className="text-primary text-xl" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">AI-Powered Analysis</h3>
-              <p className="text-gray-600">Advanced natural language processing to understand interview context and provide meaningful insights.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <div className="text-accent text-xl">📊</div>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Real-time Processing</h3>
-              <p className="text-gray-600">Upload your interview recording and get instant analysis with detailed feedback in minutes.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <div className="text-purple-600 text-xl">🔒</div>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Secure Processing</h3>
-              <p className="text-gray-600">Your interview data is processed securely and files are automatically cleaned up after analysis.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
-            <div className="flex items-center justify-center mb-4">
-              <Mic className="text-primary text-2xl mr-3" />
-              <span className="text-2xl font-bold text-gray-900">InterviewAI</span>
+            <div className="mx-auto mb-4 p-3 bg-orange-50 rounded-full w-fit">
+              <Brain className="h-8 w-8 text-orange-600" />
             </div>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              AI-powered interview analysis and feedback to improve your interview process.
+            <h3 className="text-xl font-semibold mb-2">AI Analysis</h3>
+            <p className="text-muted-foreground">
+              Advanced AI transcribes your interview and analyzes communication patterns, 
+              content quality, and performance.
             </p>
-            <div className="border-t border-gray-200 pt-8 text-gray-600">
-              <p>&copy; 2025 InterviewAI. All rights reserved.</p>
+          </div>
+          
+          <div className="text-center">
+            <div className="mx-auto mb-4 p-3 bg-teal-50 rounded-full w-fit">
+              <Mic className="h-8 w-8 text-teal-600" />
             </div>
+            <h3 className="text-xl font-semibold mb-2">Get Insights</h3>
+            <p className="text-muted-foreground">
+              Receive detailed feedback with specific recommendations 
+              tailored to your role and goals.
+            </p>
           </div>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

@@ -1,83 +1,40 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, jsonb, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, integer, timestamp, pgEnum } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+export const userRoleEnum = pgEnum('user_role', ['interviewee', 'recruiter']);
+export const statusEnum = pgEnum('status', ['uploading', 'processing', 'completed', 'error']);
+
 export const interviews = pgTable("interviews", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  id: serial("id").primaryKey(),
   filename: text("filename").notNull(),
   originalName: text("original_name").notNull(),
   fileSize: integer("file_size").notNull(),
   mimeType: text("mime_type").notNull(),
-  userRole: text("user_role").notNull(), // 'interviewee' | 'recruiter'
+  userRole: userRoleEnum("user_role").notNull(),
   interviewType: text("interview_type"),
-  duration: text("duration"),
+  duration: integer("duration"),
   additionalContext: text("additional_context"),
   transcription: text("transcription"),
-  analysis: jsonb("analysis"),
-  status: text("status").notNull().default("uploaded"), // 'uploaded' | 'transcribing' | 'analyzing' | 'completed' | 'failed'
+  analysis: text("analysis"),
+  status: statusEnum("status").notNull().default('uploading'),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const insertInterviewSchema = createInsertSchema(interviews).pick({
+export const uploadInterviewSchema = createInsertSchema(interviews).omit({
+  id: true,
   filename: true,
   originalName: true,
   fileSize: true,
   mimeType: true,
-  userRole: true,
-  interviewType: true,
-  duration: true,
-  additionalContext: true,
+  transcription: true,
+  analysis: true,
+  status: true,
+  createdAt: true,
+  updatedAt: true,
 });
 
-export const uploadInterviewSchema = z.object({
-  userRole: z.enum(["interviewee", "recruiter"]),
-  interviewType: z.string().optional(),
-  duration: z.string().optional(),
-  additionalContext: z.string().optional(),
-});
-
-export interface IntervieweeAnalysis {
-  overallScore: number;
-  strengths: Array<{
-    title: string;
-    description: string;
-  }>;
-  improvements: Array<{
-    title: string;
-    description: string;
-  }>;
-  actionableTips: Array<{
-    title: string;
-    description: string;
-  }>;
-}
-
-export interface RecruiterAnalysis {
-  coverageScore: number;
-  depthScore: number;
-  followUpScore: number;
-  coveredWell: Array<{
-    title: string;
-    description: string;
-  }>;
-  missedOpportunities: Array<{
-    title: string;
-    description: string;
-  }>;
-  suggestedQuestions: Array<{
-    category: string;
-    question: string;
-  }>;
-  candidateAssessment: {
-    technicalSkills: "strong" | "moderate" | "weak" | "unknown";
-    communication: "strong" | "moderate" | "weak" | "unknown";
-    culturalFit: "strong" | "moderate" | "weak" | "unknown";
-    recommendation: string;
-  };
-}
-
-export type InsertInterview = z.infer<typeof insertInterviewSchema>;
+export type UploadInterview = z.infer<typeof uploadInterviewSchema>;
 export type Interview = typeof interviews.$inferSelect;
-export type UploadInterviewData = z.infer<typeof uploadInterviewSchema>;
+export type InsertInterview = typeof interviews.$inferInsert;

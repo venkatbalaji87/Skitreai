@@ -1,10 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
+import { storage } from "./storage.js";
 import { uploadInterviewSchema } from "@shared/schema";
-import { transcribeAudio, analyzeInterviewForInterviewee, analyzeInterviewForRecruiter } from "./services/openai";
+import { transcribeAudio, analyzeInterviewForInterviewee, analyzeInterviewForRecruiter } from "./services/openai.js";
 import multer from "multer";
-import path from "path";
 import fs from "fs";
 
 const upload = multer({ 
@@ -13,14 +12,69 @@ const upload = multer({
     fileSize: 500 * 1024 * 1024, // 500MB limit
   },
   fileFilter: (req, file, cb) => {
-    const allowedTypes = ['audio/webm', 'audio/m4a', 'video/webm'];
+    const allowedTypes = ['audio/webm', 'audio/m4a', 'video/webm', 'audio/wav', 'audio/mp3'];
     if (allowedTypes.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Only WebM and M4A files are allowed'));
+      cb(new Error('Only WebM, M4A, WAV, and MP3 files are allowed'));
     }
   }
 });
+
+async function processInterview(interviewId: number, filePath: string) {
+  try {
+    console.log(`Processing interview ${interviewId}`);
+    await storage.updateInterview(interviewId, { status: 'processing' });
+
+    // Transcribe audio
+    const transcription = await transcribeAudio(filePath);
+    await storage.updateInterview(interviewId, { transcription });
+
+    // Get interview details for analysis
+    const interview = await storage.getInterview(interviewId);
+    if (!interview) {
+      throw new Error('Interview not found');
+    }
+
+    // Generate analysis based on user role
+    let analysis: string;
+    if (interview.userRole === 'interviewee') {
+      analysis = await analyzeInterviewForInterviewee(
+        transcription, 
+        interview.interviewType, 
+        interview.additionalContext
+      );
+    } else {
+      analysis = await analyzeInterviewForRecruiter(
+        transcription, 
+        interview.interviewType, 
+        interview.additionalContext
+      );
+    }
+
+    await storage.updateInterview(interviewId, { 
+      analysis, 
+      status: 'completed' 
+    });
+
+    console.log(`Interview ${interviewId} processing completed`);
+  } catch (error) {
+    console.error(`Processing error for interview ${interviewId}:`, error);
+    await storage.updateInterview(interviewId, { 
+      status: 'error',
+      analysis: 'Failed to process interview. Please try again.' 
+    });
+  } finally {
+    // Clean up uploaded file
+    try {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+    } catch (error) {
+      console.error('Error cleaning up file:', error);
+    }
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Upload interview file
@@ -74,7 +128,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get interview status and results
   app.get('/api/interviews/:id', async (req, res) => {
     try {
-      const interview = await storage.getInterview(req.params.id);
+      const id = parseInt(req.params.id);
+      const interview = await storage.getInterview(id);
       if (!interview) {
         return res.status(404).json({ message: 'Interview not found' });
       }
@@ -89,7 +144,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all interviews
   app.get('/api/interviews', async (req, res) => {
     try {
-      const interviews = await storage.getAllInterviews();
+      const interviews = await storage.listInterviews();
       res.json(interviews);
     } catch (error) {
       console.error('Get interviews error:', error);
@@ -99,62 +154,4 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const httpServer = createServer(app);
   return httpServer;
-}
-
-async function processInterview(interviewId: string, filePath: string) {
-  try {
-    const interview = await storage.getInterview(interviewId);
-    if (!interview) {
-      console.error('Interview not found for processing:', interviewId);
-      return;
-    }
-
-    // Update status to transcribing
-    await storage.updateInterview(interviewId, { status: "transcribing" });
-
-    // Transcribe audio
-    const transcriptionResult = await transcribeAudio(filePath);
-    
-    // Update with transcription
-    await storage.updateInterview(interviewId, { 
-      transcription: transcriptionResult.text,
-      status: "analyzing"
-    });
-
-    // Analyze based on user role
-    let analysis;
-    if (interview.userRole === "interviewee") {
-      analysis = await analyzeInterviewForInterviewee(
-        transcriptionResult.text, 
-        interview.additionalContext || undefined
-      );
-    } else {
-      analysis = await analyzeInterviewForRecruiter(
-        transcriptionResult.text, 
-        interview.additionalContext || undefined
-      );
-    }
-
-    // Update with analysis results
-    await storage.updateInterview(interviewId, { 
-      analysis,
-      status: "completed"
-    });
-
-    // Clean up uploaded file
-    fs.unlink(filePath, (err) => {
-      if (err) console.error('Failed to delete uploaded file:', err);
-    });
-
-    console.log('Interview processing completed:', interviewId);
-
-  } catch (error) {
-    console.error('Interview processing failed:', error);
-    await storage.updateInterview(interviewId, { status: "failed" });
-    
-    // Clean up uploaded file on error
-    fs.unlink(filePath, (err) => {
-      if (err) console.error('Failed to delete uploaded file:', err);
-    });
-  }
 }

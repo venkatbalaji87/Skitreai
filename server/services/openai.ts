@@ -1,235 +1,97 @@
-import OpenAI from "openai";
-import fs from "fs";
+import OpenAI from 'openai';
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "default_key"
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
 });
 
-export interface TranscriptionResult {
-  text: string;
-  duration: number;
-}
-
-export interface IntervieweeAnalysis {
-  overallScore: number;
-  strengths: Array<{
-    title: string;
-    description: string;
-  }>;
-  improvements: Array<{
-    title: string;
-    description: string;
-  }>;
-  actionableTips: Array<{
-    title: string;
-    description: string;
-  }>;
-}
-
-export interface RecruiterAnalysis {
-  coverageScore: number;
-  depthScore: number;
-  followUpScore: number;
-  coveredWell: Array<{
-    title: string;
-    description: string;
-  }>;
-  missedOpportunities: Array<{
-    title: string;
-    description: string;
-  }>;
-  suggestedQuestions: Array<{
-    category: string;
-    question: string;
-  }>;
-  candidateAssessment: {
-    technicalSkills: "strong" | "moderate" | "weak" | "unknown";
-    communication: "strong" | "moderate" | "weak" | "unknown";
-    culturalFit: "strong" | "moderate" | "weak" | "unknown";
-    recommendation: string;
-  };
-}
-
-export async function transcribeAudio(audioFilePath: string): Promise<TranscriptionResult> {
+export async function transcribeAudio(audioFilePath: string): Promise<string> {
   try {
-    const audioReadStream = fs.createReadStream(audioFilePath);
-
     const transcription = await openai.audio.transcriptions.create({
-      file: audioReadStream,
-      model: "whisper-1",
+      file: require('fs').createReadStream(audioFilePath),
+      model: 'whisper-1',
+      response_format: 'text'
     });
-
-    // Estimate duration based on transcription length (rough approximation)
-    const estimatedDuration = Math.ceil(transcription.text.length / 150); // ~150 characters per minute of speech
-
-    return {
-      text: transcription.text,
-      duration: estimatedDuration,
-    };
+    
+    return transcription;
   } catch (error) {
-    throw new Error("Failed to transcribe audio: " + (error as Error).message);
+    console.error('Transcription error:', error);
+    throw new Error('Failed to transcribe audio');
   }
 }
 
-export async function analyzeInterviewForInterviewee(
-  transcription: string,
-  context?: string
-): Promise<IntervieweeAnalysis> {
-  try {
-    const prompt = `
-Analyze the following interview transcription from an INTERVIEWEE's perspective. Provide detailed feedback to help them improve.
+export async function analyzeInterviewForInterviewee(transcription: string, interviewType?: string | null, additionalContext?: string | null): Promise<string> {
+  const contextPrompt = interviewType ? ` This was a ${interviewType} interview.` : '';
+  const additionalPrompt = additionalContext ? ` Additional context: ${additionalContext}` : '';
 
-${context ? `Additional Context: ${context}` : ''}
+  const prompt = `You are an expert interview coach providing feedback to an INTERVIEWEE. 
 
-Interview Transcription:
+Analyze the following interview transcription and provide comprehensive feedback focused on helping the candidate improve their performance:${contextPrompt}${additionalPrompt}
+
+TRANSCRIPTION:
 ${transcription}
 
-Please provide your analysis in the following JSON format:
-{
-  "overallScore": number (1-10),
-  "strengths": [
-    {
-      "title": "string",
-      "description": "string"
-    }
-  ],
-  "improvements": [
-    {
-      "title": "string", 
-      "description": "string"
-    }
-  ],
-  "actionableTips": [
-    {
-      "title": "string",
-      "description": "string"
-    }
-  ]
-}
+Please provide feedback covering:
 
-Focus on:
-- Communication effectiveness and clarity
-- Answer structure and completeness
-- Technical knowledge demonstration
-- Confidence and engagement
-- Use of specific examples
-- Areas for improvement with actionable advice
-`;
+1. **Communication Skills**: Clarity, articulation, pace, and confidence in responses
+2. **Content Quality**: Depth of answers, use of specific examples, relevance to questions
+3. **Interview Technique**: Structure of responses (STAR method), handling difficult questions
+4. **Areas for Improvement**: Specific suggestions for better performance
+5. **Strengths**: What the candidate did well
+6. **Recommendations**: Actionable advice for future interviews
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        {
-          role: "system",
-          content: "You are an expert interview coach specializing in helping candidates improve their interview performance. Provide constructive, actionable feedback."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
-      response_format: { type: "json_object" },
+Format your response with clear headings and bullet points. Be constructive and encouraging while providing honest feedback.`;
+
+  try {
+    const completion = await openai.chat.completions.create({
+      model: 'gpt-4o',
+      messages: [{ role: 'user', content: prompt }],
+      max_tokens: 2000,
+      temperature: 0.7,
     });
 
-    const result = JSON.parse(response.choices[0].message.content || "{}");
-    
-    return {
-      overallScore: Math.max(1, Math.min(10, result.overallScore || 5)),
-      strengths: result.strengths || [],
-      improvements: result.improvements || [],
-      actionableTips: result.actionableTips || [],
-    };
+    return completion.choices[0]?.message?.content || 'Unable to generate analysis';
   } catch (error) {
-    throw new Error("Failed to analyze interview for interviewee: " + (error as Error).message);
+    console.error('Analysis error:', error);
+    throw new Error('Failed to analyze interview');
   }
 }
 
-export async function analyzeInterviewForRecruiter(
-  transcription: string,
-  context?: string
-): Promise<RecruiterAnalysis> {
-  try {
-    const prompt = `
-Analyze the following interview transcription from a RECRUITER's perspective. Identify what was covered well, missed opportunities, and suggestions for improvement.
+export async function analyzeInterviewForRecruiter(transcription: string, interviewType?: string | null, additionalContext?: string | null): Promise<string> {
+  const contextPrompt = interviewType ? ` This was a ${interviewType} interview.` : '';
+  const additionalPrompt = additionalContext ? ` Additional context: ${additionalContext}` : '';
 
-${context ? `Additional Context: ${context}` : ''}
+  const prompt = `You are an expert HR consultant providing analysis to a RECRUITER/HIRING MANAGER.
 
-Interview Transcription:
+Analyze the following interview transcription and provide comprehensive insights to help make an informed hiring decision:${contextPrompt}${additionalPrompt}
+
+TRANSCRIPTION:
 ${transcription}
 
-Please provide your analysis in the following JSON format:
-{
-  "coverageScore": number (0-100),
-  "depthScore": number (1-10),
-  "followUpScore": number (1-10),
-  "coveredWell": [
-    {
-      "title": "string",
-      "description": "string"
-    }
-  ],
-  "missedOpportunities": [
-    {
-      "title": "string",
-      "description": "string"
-    }
-  ],
-  "suggestedQuestions": [
-    {
-      "category": "string",
-      "question": "string"
-    }
-  ],
-  "candidateAssessment": {
-    "technicalSkills": "strong|moderate|weak|unknown",
-    "communication": "strong|moderate|weak|unknown", 
-    "culturalFit": "strong|moderate|weak|unknown",
-    "recommendation": "string"
-  }
-}
+Please provide analysis covering:
 
-Focus on:
-- Interview coverage and thoroughness
-- Question quality and depth
-- Follow-up opportunities missed
-- Areas not explored (cultural fit, motivation, problem-solving)
-- Suggested questions for better assessment
-- Overall candidate evaluation based on available information
-`;
+1. **Candidate Assessment**: Overall impression and fit for the role
+2. **Technical Competency**: Demonstration of required skills and knowledge
+3. **Soft Skills**: Communication, problem-solving, teamwork, leadership potential
+4. **Cultural Fit**: Alignment with company values and team dynamics
+5. **Red Flags**: Any concerning responses or behavioral indicators
+6. **Strengths**: Key positive attributes and standout qualities
+7. **Areas of Concern**: Potential weaknesses or gaps to address
+8. **Hiring Recommendation**: Clear recommendation with reasoning
+9. **Follow-up Questions**: Suggested additional questions for next rounds
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        {
-          role: "system",
-          content: "You are an expert hiring manager and interview coach specializing in helping recruiters improve their interviewing effectiveness and candidate assessment."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
-      response_format: { type: "json_object" },
+Format your response with clear headings and bullet points. Provide objective, professional analysis to support the hiring decision.`;
+
+  try {
+    const completion = await openai.chat.completions.create({
+      model: 'gpt-4o',
+      messages: [{ role: 'user', content: prompt }],
+      max_tokens: 2000,
+      temperature: 0.7,
     });
 
-    const result = JSON.parse(response.choices[0].message.content || "{}");
-    
-    return {
-      coverageScore: Math.max(0, Math.min(100, result.coverageScore || 50)),
-      depthScore: Math.max(1, Math.min(10, result.depthScore || 5)),
-      followUpScore: Math.max(1, Math.min(10, result.followUpScore || 5)),
-      coveredWell: result.coveredWell || [],
-      missedOpportunities: result.missedOpportunities || [],
-      suggestedQuestions: result.suggestedQuestions || [],
-      candidateAssessment: {
-        technicalSkills: result.candidateAssessment?.technicalSkills || "unknown",
-        communication: result.candidateAssessment?.communication || "unknown",
-        culturalFit: result.candidateAssessment?.culturalFit || "unknown",
-        recommendation: result.candidateAssessment?.recommendation || "Insufficient data for assessment.",
-      },
-    };
+    return completion.choices[0]?.message?.content || 'Unable to generate analysis';
   } catch (error) {
-    throw new Error("Failed to analyze interview for recruiter: " + (error as Error).message);
+    console.error('Analysis error:', error);
+    throw new Error('Failed to analyze interview');
   }
 }

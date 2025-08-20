@@ -1,58 +1,52 @@
-import { type Interview, type InsertInterview } from "@shared/schema";
-import { randomUUID } from "crypto";
+import type { Interview, InsertInterview } from "@shared/schema";
 
 export interface IStorage {
-  getInterview(id: string): Promise<Interview | undefined>;
-  createInterview(interview: InsertInterview): Promise<Interview>;
-  updateInterview(id: string, updates: Partial<Interview>): Promise<Interview | undefined>;
-  getAllInterviews(): Promise<Interview[]>;
+  createInterview(data: Omit<InsertInterview, 'id' | 'createdAt' | 'updatedAt'>): Promise<Interview>;
+  getInterview(id: number): Promise<Interview | null>;
+  updateInterview(id: number, updates: Partial<Interview>): Promise<Interview | null>;
+  listInterviews(): Promise<Interview[]>;
 }
 
-export class MemStorage implements IStorage {
-  private interviews: Map<string, Interview>;
+class MemStorage implements IStorage {
+  private interviews: Interview[] = [];
+  private nextId = 1;
 
-  constructor() {
-    this.interviews = new Map();
-  }
-
-  async getInterview(id: string): Promise<Interview | undefined> {
-    return this.interviews.get(id);
-  }
-
-  async createInterview(insertInterview: InsertInterview): Promise<Interview> {
-    const id = randomUUID();
+  async createInterview(data: Omit<InsertInterview, 'id' | 'createdAt' | 'updatedAt'>): Promise<Interview> {
     const now = new Date();
-    const interview: Interview = { 
-      ...insertInterview, 
-      id,
+    const interview: Interview = {
+      id: this.nextId++,
+      ...data,
+      interviewType: data.interviewType || null,
+      duration: data.duration || null,
+      additionalContext: data.additionalContext || null,
+      status: 'uploading',
       transcription: null,
       analysis: null,
-      status: "uploaded",
       createdAt: now,
       updatedAt: now,
-      interviewType: insertInterview.interviewType || null,
-      duration: insertInterview.duration || null,
-      additionalContext: insertInterview.additionalContext || null,
     };
-    this.interviews.set(id, interview);
+    this.interviews.push(interview);
     return interview;
   }
 
-  async updateInterview(id: string, updates: Partial<Interview>): Promise<Interview | undefined> {
-    const existing = this.interviews.get(id);
-    if (!existing) return undefined;
-
-    const updated: Interview = { 
-      ...existing, 
-      ...updates, 
-      updatedAt: new Date() 
-    };
-    this.interviews.set(id, updated);
-    return updated;
+  async getInterview(id: number): Promise<Interview | null> {
+    return this.interviews.find(i => i.id === id) || null;
   }
 
-  async getAllInterviews(): Promise<Interview[]> {
-    return Array.from(this.interviews.values());
+  async updateInterview(id: number, updates: Partial<Interview>): Promise<Interview | null> {
+    const index = this.interviews.findIndex(i => i.id === id);
+    if (index === -1) return null;
+
+    this.interviews[index] = {
+      ...this.interviews[index],
+      ...updates,
+      updatedAt: new Date(),
+    };
+    return this.interviews[index];
+  }
+
+  async listInterviews(): Promise<Interview[]> {
+    return [...this.interviews];
   }
 }
 
