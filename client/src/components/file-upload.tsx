@@ -88,7 +88,7 @@ export default function FileUpload({ userRole }: FileUploadProps) {
     if (files.length > 0) {
       const file = files[0];
       setSelectedFile(file);
-      form.setValue('file', file);
+      form.setValue('file', file, { shouldValidate: true });
     }
   }, [form]);
 
@@ -97,13 +97,13 @@ export default function FileUpload({ userRole }: FileUploadProps) {
     if (files && files.length > 0) {
       const file = files[0];
       setSelectedFile(file);
-      form.setValue('file', file);
+      form.setValue('file', file, { shouldValidate: true });
     }
   };
 
   const removeFile = () => {
     setSelectedFile(null);
-    form.setValue('file', undefined as any);
+    form.setValue('file', undefined as any, { shouldValidate: true });
   };
 
   const formatFileSize = (bytes: number): string => {
@@ -115,6 +115,16 @@ export default function FileUpload({ userRole }: FileUploadProps) {
   };
 
   const onSubmit = (data: UploadFormData) => {
+    console.log('Form data on submit:', data);
+    console.log('Has file:', !!data.file);
+    if (!data.file) {
+      toast({
+        title: "No file selected",
+        description: "Please select a file to upload.",
+        variant: "destructive",
+      });
+      return;
+    }
     uploadMutation.mutate(data);
   };
 
@@ -135,45 +145,51 @@ export default function FileUpload({ userRole }: FileUploadProps) {
             <FormField
               control={form.control}
               name="file"
-              render={() => (
+              render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <div
-                      className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors cursor-pointer ${
-                        dragActive
-                          ? 'border-primary bg-blue-50'
-                          : selectedFile
-                          ? 'border-accent bg-green-50'
-                          : 'border-gray-300 hover:border-primary hover:bg-blue-50'
-                      }`}
-                      onDragEnter={handleDrag}
-                      onDragLeave={handleDrag}
-                      onDragOver={handleDrag}
-                      onDrop={handleDrop}
-                      onClick={() => document.getElementById('file-input')?.click()}
-                    >
-                      <div className="space-y-4">
-                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto">
-                          <CloudUpload className="text-gray-400 text-2xl" />
-                        </div>
-                        <div>
-                          <p className="text-lg font-medium text-gray-900">
-                            {selectedFile ? 'File selected!' : 'Drop your interview file here'}
-                          </p>
-                          <p className="text-gray-600">or click to browse</p>
-                        </div>
-                        <div className="flex justify-center">
-                          <Button type="button" className="bg-primary text-white hover:bg-blue-700">
-                            Choose File
-                          </Button>
+                    <div>
+                      <div
+                        className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors cursor-pointer ${
+                          dragActive
+                            ? 'border-primary bg-blue-50'
+                            : selectedFile
+                            ? 'border-accent bg-green-50'
+                            : 'border-gray-300 hover:border-primary hover:bg-blue-50'
+                        }`}
+                        onDragEnter={handleDrag}
+                        onDragLeave={handleDrag}
+                        onDragOver={handleDrag}
+                        onDrop={handleDrop}
+                        onClick={() => document.getElementById('file-input')?.click()}
+                      >
+                        <div className="space-y-4">
+                          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto">
+                            <CloudUpload className="text-gray-400 text-2xl" />
+                          </div>
+                          <div>
+                            <p className="text-lg font-medium text-gray-900">
+                              {selectedFile ? 'File selected!' : 'Drop your interview file here'}
+                            </p>
+                            <p className="text-gray-600">or click to browse</p>
+                          </div>
+                          <div className="flex justify-center">
+                            <Button type="button" className="bg-primary text-white hover:bg-blue-700">
+                              Choose File
+                            </Button>
+                          </div>
                         </div>
                       </div>
                       <Input
                         id="file-input"
                         type="file"
                         accept=".webm,.m4a"
-                        onChange={handleFileSelect}
+                        onChange={(e) => {
+                          handleFileSelect(e);
+                          field.onChange(e.target.files?.[0]);
+                        }}
                         className="hidden"
+                        value={undefined}
                       />
                     </div>
                   </FormControl>
