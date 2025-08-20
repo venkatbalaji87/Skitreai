@@ -26,7 +26,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Upload interview file
   app.post('/api/interviews/upload', upload.single('file'), async (req, res) => {
     try {
+      console.log('Upload request received');
+      console.log('Headers:', req.headers);
+      console.log('Body:', req.body);
+      console.log('File:', req.file);
+      
       if (!req.file) {
+        console.log('No file found in request');
         return res.status(400).json({ message: 'No file uploaded' });
       }
 
