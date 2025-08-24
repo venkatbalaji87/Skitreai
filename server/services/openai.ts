@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import fs from 'fs';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -7,7 +8,7 @@ const openai = new OpenAI({
 export async function transcribeAudio(audioFilePath: string): Promise<string> {
   try {
     const transcription = await openai.audio.transcriptions.create({
-      file: require('fs').createReadStream(audioFilePath),
+      file: fs.createReadStream(audioFilePath),
       model: 'whisper-1',
       response_format: 'text'
     });
@@ -95,3 +96,5 @@ Format your response with clear headings and bullet points. Provide objective, p
     throw new Error('Failed to analyze interview');
   }
 }
+
+

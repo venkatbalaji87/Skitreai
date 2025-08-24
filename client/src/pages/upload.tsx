@@ -159,11 +159,11 @@ export default function UploadPage() {
             {/* Interview Type */}
             <div className="space-y-2">
               <Label htmlFor="interviewType">Interview Type (Optional)</Label>
-              <Select onValueChange={(value) => setFormData({...formData, interviewType: value})}>
-                <SelectTrigger data-testid="select-interview-type">
+              <Select onValueChange={(value) => setFormData({...formData, interviewType: value})} value={formData.interviewType}>
+                <SelectTrigger data-testid="select-interview-type" className="bg-white">
                   <SelectValue placeholder="Select interview type" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-white border shadow-lg z-50">
                   <SelectItem value="technical">Technical Interview</SelectItem>
                   <SelectItem value="behavioral">Behavioral Interview</SelectItem>
                   <SelectItem value="phone-screen">Phone Screen</SelectItem>

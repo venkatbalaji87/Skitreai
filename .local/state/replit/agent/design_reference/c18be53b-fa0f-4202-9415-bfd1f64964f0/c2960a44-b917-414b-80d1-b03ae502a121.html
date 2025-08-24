@@ -1,0 +1,777 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewAI - Smart Interview Analysis Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'sans': ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    primary: '#2563eb',
+                    secondary: '#64748b', 
+                    accent: '#10b981',
+                    warning: '#f59e0b',
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- @COMPONENT: NavigationHeader -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-microphone-alt text-primary text-2xl mr-3"></i>
+                        <span class="text-2xl font-bold text-gray-900">InterviewAI</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                        Documentation
+                    </button>
+                    <button class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                        Support
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- Main Content Container -->
+    <div class="min-h-screen">
+        <!-- @COMPONENT: HeroSection -->
+        <section class="bg-white py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl lg:text-6xl font-bold text-gray-900 mb-6">
+                        AI-Powered Interview
+                        <span class="text-primary block">Analysis & Feedback</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                        Upload your interview recordings and get instant, actionable feedback for both interviewees and recruiters. 
+                        Improve your interview process with cutting-edge AI analysis.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: HeroSection -->
+
+        <!-- @COMPONENT: RoleSelection -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Choose Your Role</h2>
+                    <p class="text-lg text-gray-600">Select your perspective to get tailored feedback and insights</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Interviewee Card -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-md transition-shadow cursor-pointer group" data-mock="true" data-implementation="Role selection component with routing">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
+                                <i class="fas fa-user text-primary text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-4">I'm an Interviewee</h3>
+                            <p class="text-gray-600 mb-6">
+                                Get personalized feedback on your interview performance, including what you did well 
+                                and actionable tips for improvement.
+                            </p>
+                            <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                                <li><i class="fas fa-check text-accent mr-2"></i>Communication effectiveness</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Answer structure & clarity</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Confidence indicators</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Actionable improvement tips</li>
+                            </ul>
+                            <button class="w-full bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors" data-event="click:selectIntervieweeRole">
+                                Continue as Interviewee
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recruiter Card -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-md transition-shadow cursor-pointer group" data-mock="true" data-implementation="Role selection component with routing">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-emerald-200 transition-colors">
+                                <i class="fas fa-user-tie text-accent text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-4">I'm a Recruiter</h3>
+                            <p class="text-gray-600 mb-6">
+                                Discover missed opportunities and get suggestions for follow-up questions 
+                                to enhance your interviewing effectiveness.
+                            </p>
+                            <ul class="text-sm text-gray-500 mb-6 space-y-2">
+                                <li><i class="fas fa-check text-accent mr-2"></i>Interview coverage analysis</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Suggested follow-up questions</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Candidate assessment insights</li>
+                                <li><i class="fas fa-check text-accent mr-2"></i>Interview quality scoring</li>
+                            </ul>
+                            <button class="w-full bg-accent text-white py-3 px-6 rounded-lg font-medium hover:bg-emerald-700 transition-colors" data-event="click:selectRecruiterRole">
+                                Continue as Recruiter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: RoleSelection -->
+
+        <!-- @COMPONENT: FileUploadSection -->
+        <section class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Upload Your Interview Recording</h2>
+                    <p class="text-lg text-gray-600">Supports WebM and M4A formats up to 500MB</p>
+                </div>
+
+                <!-- Upload Form -->
+                <!-- @FUNCTIONALITY: File upload with drag-and-drop, validation, and progress tracking -->
+                <form class="space-y-6" data-implementation="React Hook Form + Zod validation">
+                    <!-- Drag and Drop Zone -->
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-primary hover:bg-blue-50 transition-colors cursor-pointer" data-mock="true" data-implementation="Drag and drop file upload component">
+                        <div class="space-y-4">
+                            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto">
+                                <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-medium text-gray-900">Drop your interview file here</p>
+                                <p class="text-gray-600">or click to browse</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <button type="button" class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Info (shown when file is selected) -->
+                    <div class="bg-gray-50 rounded-lg p-4 hidden" data-mock="true" data-implementation="Show when file is selected">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-file-audio text-primary"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900" data-bind="selectedFile.name">interview_recording.webm</p>
+                                    <p class="text-sm text-gray-500" data-bind="selectedFile.size">45.2 MB</p>
+                                </div>
+                            </div>
+                            <button type="button" class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Form Fields -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Interview Type</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select interview type</option>
+                                <option value="technical">Technical Interview</option>
+                                <option value="behavioral">Behavioral Interview</option>
+                                <option value="phone-screen">Phone Screen</option>
+                                <option value="final-round">Final Round</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Interview Duration</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select duration</option>
+                                <option value="15-30">15-30 minutes</option>
+                                <option value="30-45">30-45 minutes</option>
+                                <option value="45-60">45-60 minutes</option>
+                                <option value="60+">60+ minutes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Additional Context (Optional)</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Provide any additional context about the interview that might help with analysis..."></textarea>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button type="submit" class="bg-primary text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" data-event="click:submitForAnalysis">
+                            <i class="fas fa-brain mr-2"></i>
+                            Analyze Interview
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: FileUploadSection -->
+
+        <!-- @COMPONENT: ProcessingStatus -->
+        <section class="py-16 bg-gray-50 hidden" data-mock="true" data-implementation="Show during file processing">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-cog text-primary text-2xl fa-spin"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Processing Your Interview</h3>
+                        <p class="text-gray-600 mb-8">Our AI is analyzing your interview recording. This typically takes 2-5 minutes.</p>
+                        
+                        <!-- Progress Steps -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="flex items-center">
+                                    <i class="fas fa-check-circle text-accent mr-2"></i>
+                                    Upload Complete
+                                </span>
+                                <span class="text-accent">✓</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="flex items-center">
+                                    <i class="fas fa-spinner fa-spin text-primary mr-2"></i>
+                                    Transcribing Audio
+                                </span>
+                                <span class="text-primary">Processing...</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-400">
+                                <span class="flex items-center">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    Analyzing Content
+                                </span>
+                                <span>Waiting</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm text-gray-400">
+                                <span class="flex items-center">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    Generating Insights
+                                </span>
+                                <span>Waiting</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mt-8">
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 35%" data-bind="processingProgress"></div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">35% Complete</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ProcessingStatus -->
+
+        <!-- @COMPONENT: IntervieweeResults -->
+        <section class="py-16 bg-white hidden" data-mock="true" data-implementation="Show interviewee analysis results">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Your Interview Analysis</h2>
+                    <p class="text-lg text-gray-600">Here's your personalized feedback and improvement recommendations</p>
+                </div>
+
+                <!-- Overall Score -->
+                <div class="bg-gradient-to-r from-blue-50 to-emerald-50 rounded-xl p-8 mb-8">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-white rounded-full shadow-sm mb-4">
+                            <span class="text-3xl font-bold text-primary" data-bind="overallScore">8.2</span>
+                            <span class="text-lg text-gray-500">/10</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">Overall Performance</h3>
+                        <p class="text-gray-600">Strong interview with clear improvement opportunities</p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- What Went Well -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-thumbs-up text-accent"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">What Went Well</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Clear Communication</p>
+                                    <p class="text-sm text-gray-600">You articulated your thoughts clearly and maintained good pace throughout the interview.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Strong Technical Knowledge</p>
+                                    <p class="text-sm text-gray-600">Demonstrated solid understanding of React concepts and best practices.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Good Examples</p>
+                                    <p class="text-sm text-gray-600">Used relevant examples from previous experience to support your answers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Areas for Improvement -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-arrow-up text-warning"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Areas for Improvement</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-warning rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Question Clarification</p>
+                                    <p class="text-sm text-gray-600">Consider asking clarifying questions before diving into complex technical answers.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-warning rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Confidence in Responses</p>
+                                    <p class="text-sm text-gray-600">Some hesitation detected. Practice articulating technical concepts with more confidence.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actionable Tips -->
+                <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-lightbulb text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Actionable Tips for Next Time</h3>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <!-- @MAP: actionableTips.slice(0, Math.ceil(actionableTips.length/2)).map(tip => ( -->
+                            <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                    <span class="text-white text-sm font-bold">1</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Practice the STAR Method</p>
+                                    <p class="text-sm text-gray-600">Structure behavioral answers using Situation, Task, Action, Result framework.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                    <span class="text-white text-sm font-bold">2</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Prepare More Examples</p>
+                                    <p class="text-sm text-gray-600">Have 3-4 detailed project examples ready that demonstrate different skills.</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                    <span class="text-white text-sm font-bold">3</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Mock Interview Practice</p>
+                                    <p class="text-sm text-gray-600">Practice with peers or recording yourself to improve confidence and flow.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start p-4 bg-gray-50 rounded-lg">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                    <span class="text-white text-sm font-bold">4</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Research Company Culture</p>
+                                    <p class="text-sm text-gray-600">Demonstrate alignment with company values through specific examples.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex justify-center space-x-4">
+                    <button class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-download mr-2"></i>
+                        Download Report
+                    </button>
+                    <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-upload mr-2"></i>
+                        Analyze Another Interview
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: IntervieweeResults -->
+
+        <!-- @COMPONENT: RecruiterResults -->
+        <section class="py-16 bg-white hidden" data-mock="true" data-implementation="Show recruiter analysis results">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Interview Quality Analysis</h2>
+                    <p class="text-lg text-gray-600">Insights to enhance your interviewing effectiveness</p>
+                </div>
+
+                <!-- Interview Quality Score -->
+                <div class="bg-gradient-to-r from-emerald-50 to-blue-50 rounded-xl p-8 mb-8">
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-accent mb-2" data-bind="coverageScore">85%</div>
+                            <p class="text-gray-600">Topic Coverage</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2" data-bind="depthScore">7.8/10</div>
+                            <p class="text-gray-600">Question Depth</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-warning mb-2" data-bind="followUpScore">6.2/10</div>
+                            <p class="text-gray-600">Follow-up Quality</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Areas You Covered Well -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-check-circle text-accent"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Areas You Covered Well</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Technical Skills Assessment</p>
+                                    <p class="text-sm text-gray-600">Thoroughly explored React expertise and problem-solving approach.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Experience Validation</p>
+                                    <p class="text-sm text-gray-600">Effectively verified past project experience with specific questions.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Communication Style</p>
+                                    <p class="text-sm text-gray-600">Maintained professional tone while building rapport with candidate.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Missed Opportunities -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-exclamation-triangle text-red-500"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900">Missed Opportunities</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Cultural Fit Assessment</p>
+                                    <p class="text-sm text-gray-600">Limited exploration of candidate's values and working style preferences.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Career Motivation</p>
+                                    <p class="text-sm text-gray-600">Could have probed deeper into long-term career goals and motivations.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Challenge Scenarios</p>
+                                    <p class="text-sm text-gray-600">Missed opportunities to present hypothetical challenges or edge cases.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Follow-up Questions -->
+                <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-question-circle text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Suggested Follow-up Questions</h3>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-gray-900 mb-2">Team Collaboration</p>
+                                <p class="text-sm text-gray-600 italic">"Can you describe a time when you had to resolve a conflict with a team member? How did you handle it?"</p>
+                            </div>
+                            <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-gray-900 mb-2">Learning Adaptability</p>
+                                <p class="text-sm text-gray-600 italic">"Tell me about a recent technology or skill you had to learn quickly. What was your approach?"</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-gray-900 mb-2">Problem-Solving Under Pressure</p>
+                                <p class="text-sm text-gray-600 italic">"Describe a situation where you had to deliver a solution under tight deadlines. What trade-offs did you make?"</p>
+                            </div>
+                            <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary">
+                                <p class="font-medium text-gray-900 mb-2">Long-term Vision</p>
+                                <p class="text-sm text-gray-600 italic">"Where do you see yourself professionally in the next 3-5 years, and how does this role fit into that vision?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate Assessment Summary -->
+                <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-user-check text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Candidate Assessment Insights</h3>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center p-4 border border-gray-200 rounded-lg">
+                            <div class="text-2xl font-bold text-accent mb-2">Strong</div>
+                            <p class="text-sm text-gray-600">Technical Skills</p>
+                        </div>
+                        <div class="text-center p-4 border border-gray-200 rounded-lg">
+                            <div class="text-2xl font-bold text-warning mb-2">Moderate</div>
+                            <p class="text-sm text-gray-600">Communication</p>
+                        </div>
+                        <div class="text-center p-4 border border-gray-200 rounded-lg">
+                            <div class="text-2xl font-bold text-gray-400 mb-2">Unknown</div>
+                            <p class="text-sm text-gray-600">Cultural Fit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <h4 class="font-medium text-gray-900 mb-2">Overall Recommendation</h4>
+                        <p class="text-sm text-gray-600">
+                            Strong technical candidate with solid experience. Consider additional behavioral interview 
+                            to assess cultural fit and long-term potential. Recommend proceeding to next round with 
+                            focus on team collaboration and problem-solving scenarios.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex justify-center space-x-4">
+                    <button class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-download mr-2"></i>
+                        Export Analysis
+                    </button>
+                    <button class="bg-accent text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors">
+                        <i class="fas fa-upload mr-2"></i>
+                        Analyze Another Interview
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: RecruiterResults -->
+
+        <!-- @COMPONENT: FeaturesSection -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Powerful Features for Better Interviews</h2>
+                    <p class="text-lg text-gray-600">Everything you need to improve your interview process</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-brain text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">AI-Powered Analysis</h3>
+                        <p class="text-gray-600">Advanced natural language processing to understand interview context and provide meaningful insights.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-accent text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Performance Tracking</h3>
+                        <p class="text-gray-600">Track improvement over time with detailed analytics and progress visualization.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Privacy Focused</h3>
+                        <p class="text-gray-600">Your interview data is encrypted and processed securely with strict privacy controls.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-clock text-warning text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Fast Processing</h3>
+                        <p class="text-gray-600">Get your analysis results in just 2-5 minutes with our optimized AI pipeline.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-file-download text-red-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Detailed Reports</h3>
+                        <p class="text-gray-600">Export comprehensive PDF reports with actionable insights and recommendations.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-indigo-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Team Collaboration</h3>
+                        <p class="text-gray-600">Share insights with your team and collaborate on hiring decisions effectively.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: FeaturesSection -->
+    </div>
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-microphone-alt text-primary text-2xl mr-3"></i>
+                        <span class="text-2xl font-bold text-gray-900">InterviewAI</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Revolutionizing the interview process with AI-powered analysis and feedback 
+                        for better hiring outcomes.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-gray-600">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-600">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gray-600">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-4">Product</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-gray-900">Features</a></li>
+                        <li><a href="#" class="hover:text-gray-900">Pricing</a></li>
+                        <li><a href="#" class="hover:text-gray-900">API</a></li>
+                        <li><a href="#" class="hover:text-gray-900">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-gray-900 mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-gray-900">Help Center</a></li>
+                        <li><a href="#" class="hover:text-gray-900">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gray-900">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gray-900">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 mt-12 pt-8 text-center text-gray-600">
+                <p>&copy; 2024 InterviewAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement role selection routing
+            // TODO: Implement file upload with drag-and-drop
+            // TODO: Implement form validation using React Hook Form + Zod
+            // TODO: Implement API calls with React Query
+            // TODO: Implement progress tracking during file processing
+            // TODO: Implement results display with data binding
+            // TODO: Implement export/download functionality
+            
+            // Mock demo interactions for design preview
+            let currentView = 'landing';
+            
+            // Role selection demo
+            document.addEventListener('click', function(e) {
+                if (e.target.dataset.event === 'click:selectIntervieweeRole') {
+                    // Simulate navigation to interviewee flow
+                    console.log('Navigate to interviewee upload form');
+                }
+                
+                if (e.target.dataset.event === 'click:selectRecruiterRole') {
+                    // Simulate navigation to recruiter flow  
+                    console.log('Navigate to recruiter upload form');
+                }
+                
+                if (e.target.dataset.event === 'click:submitForAnalysis') {
+                    e.preventDefault();
+                    // Simulate form submission and processing
+                    console.log('Submit for AI analysis');
+                }
+            });
+            
+            // File drop demo
+            const dropZone = document.querySelector('[data-implementation="Drag and drop file upload component"]');
+            if (dropZone) {
+                dropZone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('border-primary', 'bg-blue-50');
+                });
+                
+                dropZone.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('border-primary', 'bg-blue-50');
+                });
+                
+                dropZone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('border-primary', 'bg-blue-50');
+                    // TODO: Handle file drop and validation
+                    console.log('File dropped');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

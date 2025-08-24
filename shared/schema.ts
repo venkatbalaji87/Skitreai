@@ -33,6 +33,12 @@ export const uploadInterviewSchema = createInsertSchema(interviews).omit({
   status: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  // Allow string inputs that can be converted to numbers for duration
+  duration: z.union([
+    z.string().optional().transform((val) => val ? parseInt(val, 10) : undefined),
+    z.number().optional()
+  ]).optional(),
 });
 
 export type UploadInterview = z.infer<typeof uploadInterviewSchema>;

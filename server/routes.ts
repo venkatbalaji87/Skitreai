@@ -12,11 +12,26 @@ const upload = multer({
     fileSize: 500 * 1024 * 1024, // 500MB limit
   },
   fileFilter: (req, file, cb) => {
-    const allowedTypes = ['audio/webm', 'audio/m4a', 'video/webm', 'audio/wav', 'audio/mp3'];
-    if (allowedTypes.includes(file.mimetype)) {
+    console.log('File MIME type:', file.mimetype);
+    console.log('File original name:', file.originalname);
+    
+    // Allow common audio and video formats for interview recordings
+    const allowedTypes = [
+      'audio/webm', 'audio/m4a', 'video/webm', 'audio/wav', 
+      'audio/mp3', 'audio/mpeg', 'video/mp4', 'audio/mp4',
+      'application/octet-stream' // Sometimes files are detected as this
+    ];
+    
+    // Also check file extension as backup
+    const allowedExtensions = ['.webm', '.m4a', '.wav', '.mp3', '.mp4'];
+    const hasValidExtension = allowedExtensions.some(ext => 
+      file.originalname.toLowerCase().endsWith(ext)
+    );
+    
+    if (allowedTypes.includes(file.mimetype) || hasValidExtension) {
       cb(null, true);
     } else {
-      cb(new Error('Only WebM, M4A, WAV, and MP3 files are allowed'));
+      cb(new Error(`File type ${file.mimetype} not allowed. Only WebM, M4A, WAV, MP3, and MP4 files are supported.`));
     }
   }
 });
@@ -92,6 +107,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const validationResult = uploadInterviewSchema.safeParse(req.body);
       if (!validationResult.success) {
+        console.log('Validation errors:', validationResult.error.errors);
         return res.status(400).json({ 
           message: 'Invalid form data', 
           errors: validationResult.error.errors 
